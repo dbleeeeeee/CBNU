@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>삶의 목소리, 27개의 기록 | 충북대학교 구술생애사 디지털 아카이브</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #3d2518;
+      --paper: #f2faf6;
+      --cream: #e4f2ec;
+      --brown: #c46a3a;
+      --green: #5ab08a;
+      --blue: #6a8a7a;
+      --gold: #e07840;
+      --shadow: rgba(61,37,24,0.08);
+      --labor: #d07045;
+      --migration: #3db5a0;
+      --youth: #e89060;
+      --family: #c47850;
+      --community: #4aaa80;
+      --identity: #d06878;
+      --selfgrow: #c4a040;
+      --mint: #3dbfa0;
+      --coral: #f08060;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity:0.03;pointer-events:none;z-index:9999;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position:fixed;top:0;left:0;right:0;padding:1.5rem 3rem;
+      display:flex;justify-content:space-between;align-items:center;
+      z-index:1000;background:transparent;transition:all .4s;
+    }
+    .nav.scrolled {
+      background:rgba(242,250,246,.95);backdrop-filter:blur(10px);
+      box-shadow:0 2px 20px var(--shadow);
+    }
+    .nav-logo {
+      font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:700;
+      color:var(--ink);text-decoration:none;
+    }
+    .nav-links { display:flex;gap:2rem;list-style:none; }
+    .nav-links a {
+      color:var(--ink);text-decoration:none;font-size:.85rem;letter-spacing:.05em;
+      position:relative;transition:color .3s;
+    }
+    .nav-links a::after {
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+      background:var(--gold);transition:width .3s;
+    }
+    .nav-links a:hover::after { width:100%; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+      align-items:center;position:relative;padding:2rem;
+      background:linear-gradient(180deg,var(--cream) 0%,var(--paper) 100%);
+    }
+    .hero::before {
+      content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+      background:
+        radial-gradient(ellipse at 20% 30%,rgba(224,120,64,.1) 0%,transparent 50%),
+        radial-gradient(ellipse at 80% 70%,rgba(90,176,138,.08) 0%,transparent 40%);
+    }
+    .hero-content { text-align:center;z-index:1;animation:fadeUp 1.2s ease-out; }
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)}
+    }
+    .badge {
+      display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;
+      background:var(--ink);color:var(--paper);font-size:.75rem;border-radius:2rem;
+      letter-spacing:.15em;text-transform:uppercase;margin-bottom:2rem;
+      animation:fadeUp 1.2s ease-out .2s both;
+    }
+    .hero-title {
+      font-family:'Noto Serif KR',serif;font-size:clamp(2.2rem,7vw,4.5rem);
+      font-weight:900;letter-spacing:-.02em;line-height:1.3;margin-bottom:1.5rem;
+      animation:fadeUp 1.2s ease-out .4s both;
+    }
+    .hero-title span {
+      display:block;font-weight:300;font-size:.45em;letter-spacing:.15em;
+      margin-top:.5rem;color:var(--brown);
+    }
+    .hero-sub {
+      font-size:1.1rem;color:var(--blue);max-width:650px;margin:0 auto 3rem;
+      animation:fadeUp 1.2s ease-out .6s both;line-height:1.9;
+    }
+    .scroll-ind {
+      position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:.5rem;
+      color:var(--brown);font-size:.75rem;letter-spacing:.1em;animation:bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100%{transform:translateX(-50%) translateY(0)}
+      50%{transform:translateX(-50%) translateY(10px)}
+    }
+    .scroll-ind svg { width:24px;height:24px; }
+
+    /* ─── SECTIONS ─── */
+    section { padding:8rem 2rem; }
+    .sec-header { text-align:center;margin-bottom:5rem; }
+    .sec-label {
+      font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--brown);margin-bottom:1rem;
+    }
+    .sec-title {
+      font-family:'Noto Serif KR',serif;font-size:clamp(2rem,5vw,3rem);
+      font-weight:700;margin-bottom:1.5rem;
+    }
+    .sec-desc { max-width:700px;margin:0 auto;color:var(--blue); }
+
+    /* ─── PROLOGUE ─── */
+    #prologue {
+      background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
+    }
+    #prologue::before {
+      content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+      background:
+        radial-gradient(ellipse at 0% 0%,rgba(224,120,64,.15) 0%,transparent 50%),
+        radial-gradient(ellipse at 100% 100%,rgba(106,138,122,.1) 0%,transparent 40%);
+    }
+    #prologue .sec-label { color:var(--gold); }
+    .prol-content { max-width:800px;margin:0 auto;position:relative;z-index:1; }
+    .prol-text {
+      font-family:'Noto Serif KR',serif;font-size:1.15rem;line-height:2.2;
+      color:rgba(242,250,246,.85);
+    }
+    .prol-text p { margin-bottom:2rem;text-indent:1em; }
+    .prol-hl {
+      font-size:1.4rem;color:var(--gold);text-align:center;margin:3rem 0;
+      font-style:italic;text-indent:0!important;
+    }
+
+    /* ─── TYPEWRITER ─── */
+    .type-el {
+      min-height:1.2em;
+      visibility:visible;
+    }
+    .type-el.typing::after {
+      content:'';
+      display:inline-block;
+      width:2px;
+      height:1em;
+      background:var(--gold);
+      margin-left:2px;
+      vertical-align:text-bottom;
+      animation:blink .6s step-end infinite;
+    }
+    .type-el.done::after { display:none; }
+    @keyframes blink {
+      0%,100%{opacity:1} 50%{opacity:0}
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background:var(--paper);position:relative; }
+    .about-lead {
+      max-width:760px;margin:0 auto 4rem;text-align:center;
+      font-family:'Noto Serif KR',serif;font-size:1.12rem;line-height:2.2;
+      color:var(--blue);
+    }
+    .about-grid {
+      display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:1100px;margin:0 auto;
+    }
+    .about-card {
+      padding:2.5rem;border:1px solid rgba(196,106,58,.15);background:var(--cream);border-radius:1rem;
+      position:relative;overflow:hidden;transition:all .4s;
+    }
+    .about-card:hover {
+      border-color:var(--gold);box-shadow:0 8px 30px var(--shadow);transform:translateY(-4px);
+    }
+    .about-card-icon {
+      width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--gold);
+      display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;
+      font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:700;
+    }
+    .about-card h3 {
+      font-family:'Noto Serif KR',serif;font-size:1.1rem;font-weight:700;
+      margin-bottom:1rem;line-height:1.5;
+    }
+    .about-card p {
+      font-size:.92rem;color:var(--blue);line-height:1.95;
+    }
+    .about-card .about-accent {
+      font-size:.78rem;margin-top:1.2rem;padding:.6rem 1rem;border-radius:.5rem;
+      background:var(--paper);border-left:3px solid var(--gold);
+      color:var(--brown);font-style:italic;line-height:1.7;
+    }
+    @media(max-width:768px) {
+      .about-grid { grid-template-columns:1fr; }
+    }
+
+    /* ─── STATS ─── */
+    #stats { background:var(--cream); }
+    .stats-grid {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:2rem;max-width:1200px;margin:0 auto;
+    }
+    .stat-card {
+      text-align:center;padding:2.5rem 1.5rem;background:var(--paper);border-radius:.8rem;
+      border:1px solid rgba(196,106,58,.15);transition:all .3s;
+    }
+    .stat-card:hover {
+      transform:translateY(-5px);box-shadow:0 10px 40px var(--shadow);
+    }
+    .stat-num {
+      font-family:'Noto Serif KR',serif;font-size:2.5rem;font-weight:900;
+      color:var(--gold);margin-bottom:.5rem;
+    }
+    .stat-label { font-size:.9rem;color:var(--blue); }
+    .stat-sub { font-size:.75rem;color:var(--brown);margin-top:.3rem; }
+
+    /* ─── CHAPTER NAV ─── */
+    .ch-nav {
+      display:flex;justify-content:center;gap:.8rem;margin-bottom:4rem;flex-wrap:wrap;
+    }
+    .ch-btn {
+      padding:.7rem 1.3rem;border:1px solid var(--brown);background:transparent;border-radius:2rem;
+      color:var(--ink);font-size:.85rem;cursor:pointer;transition:all .3s;
+      font-family:'Pretendard',sans-serif;
+    }
+    .ch-btn:hover,.ch-btn.active { background:var(--ink);color:var(--paper);border-color:var(--ink); }
+    .ch-btn[data-cat="labor"] { border-color:var(--labor); }
+    .ch-btn[data-cat="labor"]:hover,.ch-btn[data-cat="labor"].active { background:var(--labor);border-color:var(--labor); }
+    .ch-btn[data-cat="migration"] { border-color:var(--migration); }
+    .ch-btn[data-cat="migration"]:hover,.ch-btn[data-cat="migration"].active { background:var(--migration);border-color:var(--migration); }
+    .ch-btn[data-cat="youth"] { border-color:var(--youth); }
+    .ch-btn[data-cat="youth"]:hover,.ch-btn[data-cat="youth"].active { background:var(--youth);border-color:var(--youth); }
+    .ch-btn[data-cat="family"] { border-color:var(--family); }
+    .ch-btn[data-cat="family"]:hover,.ch-btn[data-cat="family"].active { background:var(--family);border-color:var(--family); }
+    .ch-btn[data-cat="community"] { border-color:var(--community); }
+    .ch-btn[data-cat="community"]:hover,.ch-btn[data-cat="community"].active { background:var(--community);border-color:var(--community); }
+    .ch-btn[data-cat="identity"] { border-color:var(--identity); }
+    .ch-btn[data-cat="identity"]:hover,.ch-btn[data-cat="identity"].active { background:var(--identity);border-color:var(--identity); }
+    .ch-btn[data-cat="selfgrow"] { border-color:var(--selfgrow); }
+    .ch-btn[data-cat="selfgrow"]:hover,.ch-btn[data-cat="selfgrow"].active { background:var(--selfgrow);border-color:var(--selfgrow); }
+
+    /* ─── CARDS ─── */
+    #archive { background:var(--paper); }
+    .card-grid {
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+      gap:2rem;max-width:1400px;margin:0 auto;
+    }
+    .card {
+      background:var(--paper);border:1px solid rgba(196,106,58,.15);padding:2rem;border-radius:1rem;
+      position:relative;overflow:hidden;transition:all .4s;cursor:pointer;
+    }
+    .card::before {
+      content:'\201C';position:absolute;top:1rem;right:1.5rem;
+      font-family:'Noto Serif KR',serif;font-size:5rem;color:var(--gold);
+      opacity:.12;line-height:1;
+    }
+    .card:hover {
+      border-color:var(--gold);box-shadow:0 10px 40px var(--shadow);
+      transform:translateY(-5px);
+    }
+    .card-head { display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem; }
+    .card-avatar {
+      width:56px;height:56px;border-radius:50%;background:var(--cream);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Noto Serif KR',serif;font-size:1.3rem;color:var(--brown);flex-shrink:0;
+    }
+    .card-meta { flex:1; }
+    .card-title-text { font-weight:600;font-size:1.05rem;margin-bottom:.2rem;line-height:1.4; }
+    .card-writer { font-size:.8rem;color:var(--brown); }
+    .card-cat {
+      display:inline-block;padding:.2rem .6rem;font-size:.68rem;letter-spacing:.05em;
+      margin-top:.4rem;color:white;border-radius:.3rem;
+    }
+    .card-cat.labor{background:var(--labor)} .card-cat.migration{background:var(--migration)}
+    .card-cat.youth{background:var(--youth)} .card-cat.family{background:var(--family)}
+    .card-cat.community{background:var(--community)} .card-cat.identity{background:var(--identity)}
+    .card-cat.selfgrow{background:var(--selfgrow)}
+    .card-quote {
+      font-family:'Noto Serif KR',serif;font-size:.95rem;line-height:1.9;
+      color:var(--ink);margin-top:.5rem;
+    }
+    .card-chars {
+      margin-top:1rem;font-size:.72rem;color:var(--brown);letter-spacing:.03em;
+    }
+
+    /* ─── THEMES ECOSYSTEM ─── */
+    #themes {
+      background:var(--ink);color:var(--paper);position:relative;
+    }
+    #themes::before {
+      content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+      background:
+        radial-gradient(ellipse at 30% 20%,rgba(196,106,58,.2) 0%,transparent 50%),
+        radial-gradient(ellipse at 70% 80%,rgba(90,176,138,.15) 0%,transparent 40%);
+    }
+    #themes .sec-label { color:var(--gold); }
+    #themes .sec-desc { color:rgba(242,250,246,.7); }
+    .theme-grid {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.5rem;max-width:1100px;margin:0 auto;position:relative;z-index:1;
+    }
+    .theme-node {
+      padding:2rem;background:rgba(242,250,246,.05);border-radius:.8rem;
+      border:1px solid rgba(242,250,246,.15);text-align:center;transition:all .3s;
+    }
+    .theme-node:hover {
+      background:rgba(242,250,246,.1);border-color:var(--gold);
+    }
+    .theme-node h4 {
+      font-family:'Noto Serif KR',serif;font-size:1.1rem;margin-bottom:.5rem;
+      color:var(--gold);
+    }
+    .theme-node .count {
+      font-size:2rem;font-weight:900;color:var(--gold);opacity:.6;margin-bottom:.5rem;
+      font-family:'Noto Serif KR',serif;
+    }
+    .theme-node p { font-size:.85rem;color:rgba(242,250,246,.7);line-height:1.7; }
+    .theme-quote {
+      text-align:center;margin-top:4rem;padding:2rem;position:relative;z-index:1;
+      border:1px solid rgba(242,250,246,.15);max-width:800px;margin-left:auto;margin-right:auto;
+    }
+    .theme-quote blockquote {
+      font-family:'Noto Serif KR',serif;font-size:1.15rem;font-style:italic;
+      color:rgba(242,250,246,.9);margin-bottom:1rem;line-height:2;
+    }
+    .theme-quote cite { font-size:.85rem;color:var(--gold); }
+
+    /* ─── KEYWORDS ─── */
+    #keywords { background:var(--cream); }
+    .kw-cloud {
+      display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;
+      max-width:900px;margin:0 auto;
+    }
+    .kw-tag {
+      padding:.6rem 1.2rem;border:1px solid rgba(196,106,58,.25);border-radius:2rem;
+      font-size:.9rem;color:var(--ink);transition:all .3s;background:var(--paper);
+    }
+    .kw-tag:hover { background:var(--ink);color:var(--paper);border-color:var(--ink); }
+    .kw-tag.lg { font-size:1.3rem;font-weight:600;padding:.8rem 1.6rem; }
+    .kw-tag.md { font-size:1.05rem;font-weight:500; }
+
+    /* ─── DEEP DIVE ─── */
+    #deepdive { background:var(--paper); }
+    .dd-container { max-width:900px;margin:0 auto; }
+    .dd-intro {
+      font-family:'Noto Serif KR',serif;font-size:1.1rem;line-height:2.1;
+      color:var(--blue);text-align:center;margin-bottom:4rem;max-width:700px;margin-left:auto;margin-right:auto;
+    }
+    .dd-card {
+      background:var(--cream);border-left:4px solid var(--gold);border-radius:.8rem;
+      padding:2.5rem;margin-bottom:2.5rem;transition:all .3s;
+    }
+    .dd-card:hover { box-shadow:0 8px 30px var(--shadow); }
+    .dd-card-label {
+      font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:.8rem;
+    }
+    .dd-card h3 {
+      font-family:'Noto Serif KR',serif;font-size:1.25rem;font-weight:700;
+      margin-bottom:1rem;
+    }
+    .dd-card p { color:var(--blue);line-height:2;margin-bottom:1rem; }
+    .dd-card p:last-child { margin-bottom:0; }
+    .dd-card .dd-quote {
+      font-family:'Noto Serif KR',serif;font-style:italic;border-radius:.5rem;
+      padding:1.2rem 1.5rem;background:var(--paper);border-left:3px solid var(--gold);
+      margin:1.5rem 0;font-size:.98rem;color:var(--brown);line-height:1.9;
+    }
+    .dd-principles {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;margin-top:3rem;
+    }
+    .dd-principle {
+      padding:2rem;background:var(--cream);border:1px solid rgba(196,106,58,.15);border-radius:.8rem;
+      text-align:center;transition:all .3s;
+    }
+    .dd-principle:hover { border-color:var(--gold);transform:translateY(-3px); }
+    .dd-principle .dd-p-num {
+      font-family:'Noto Serif KR',serif;font-size:2.5rem;font-weight:900;
+      color:var(--gold);opacity:.5;margin-bottom:.5rem;
+    }
+    .dd-principle h4 {
+      font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:600;
+      margin-bottom:.8rem;
+    }
+    .dd-principle p { font-size:.88rem;color:var(--blue);line-height:1.8; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background:var(--ink);color:var(--paper);padding:5rem 2rem 3rem;
+    }
+    .footer-content {
+      max-width:1200px;margin:0 auto;display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;
+    }
+    .footer-brand { max-width:350px; }
+    .footer-logo {
+      font-family:'Noto Serif KR',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;
+    }
+    .footer-desc { font-size:.9rem;color:rgba(242,250,246,.6);line-height:1.8; }
+    .footer-section h4 {
+      font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+      margin-bottom:1.5rem;color:var(--gold);
+    }
+    .footer-section ul { list-style:none; }
+    .footer-section li { margin-bottom:.75rem; }
+    .footer-section a {
+      color:rgba(242,250,246,.6);text-decoration:none;font-size:.9rem;transition:color .3s;
+    }
+    .footer-section a:hover { color:var(--paper); }
+    .footer-bottom {
+      max-width:1200px;margin:4rem auto 0;padding-top:2rem;
+      border-top:1px solid rgba(242,250,246,.1);display:flex;
+      justify-content:space-between;align-items:center;
+      font-size:.85rem;color:rgba(242,250,246,.4);
+    }
+    .footer-credits { display:flex;gap:2rem; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position:fixed;top:0;left:0;right:0;bottom:0;
+      background:rgba(61,37,24,.9);z-index:10000;display:none;
+      align-items:center;justify-content:center;padding:2rem;
+      opacity:0;transition:opacity .4s;
+    }
+    .modal-overlay.active { display:flex;opacity:1; }
+    .modal-content {
+      background:var(--paper);max-width:750px;width:100%;max-height:85vh;
+      overflow-y:auto;padding:3rem;position:relative;
+      transform:translateY(20px);transition:transform .4s;
+    }
+    .modal-overlay.active .modal-content { transform:translateY(0); }
+    .modal-close {
+      position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;
+      border:none;background:none;cursor:pointer;color:var(--ink);font-size:1.5rem;
+    }
+    .modal-header {
+      margin-bottom:2rem;padding-bottom:1.5rem;
+      border-bottom:1px solid rgba(196,106,58,.2);
+    }
+    .modal-av {
+      width:80px;height:80px;border-radius:50%;background:var(--cream);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Noto Serif KR',serif;font-size:2rem;color:var(--brown);margin-bottom:1.5rem;
+    }
+    .modal-name {
+      font-family:'Noto Serif KR',serif;font-size:1.5rem;font-weight:700;margin-bottom:.5rem;
+    }
+    .modal-sub { color:var(--brown);margin-bottom:.5rem;font-size:.95rem; }
+    .modal-cat-badge {
+      display:inline-block;padding:.3rem .8rem;font-size:.75rem;color:white;
+    }
+    .modal-cat-badge.labor{background:var(--labor)} .modal-cat-badge.migration{background:var(--migration)}
+    .modal-cat-badge.youth{background:var(--youth)} .modal-cat-badge.family{background:var(--family)}
+    .modal-cat-badge.community{background:var(--community)} .modal-cat-badge.identity{background:var(--identity)}
+    .modal-cat-badge.selfgrow{background:var(--selfgrow)}
+    .modal-body { line-height:2; }
+    .modal-body p { margin-bottom:1.5rem;text-indent:1em; }
+    .modal-body .hl-quote {
+      font-family:'Noto Serif KR',serif;font-size:1.05rem;padding:1.5rem;
+      background:var(--cream);border-left:3px solid var(--gold);
+      margin:2rem 0;text-indent:0;font-style:italic;line-height:1.9;
+    }
+    .modal-tags {
+      display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;padding-top:1.5rem;
+      border-top:1px solid rgba(196,106,58,.2);
+    }
+    .modal-tag {
+      padding:.3rem .8rem;background:var(--cream);font-size:.8rem;color:var(--brown);
+    }
+    .modal-toc {
+      margin:1.5rem 0;padding:1.5rem;background:var(--cream);
+    }
+    .modal-toc h4 {
+      font-size:.85rem;letter-spacing:.1em;color:var(--brown);margin-bottom:1rem;
+      text-transform:uppercase;
+    }
+    .modal-toc ul { list-style:none;padding:0; }
+    .modal-toc li {
+      font-size:.88rem;color:var(--blue);padding:.3rem 0;
+      border-bottom:1px solid rgba(196,106,58,.1);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px) {
+      .footer-content { grid-template-columns:1fr 1fr; }
+      .card-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px) {
+      .nav { padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      section { padding:5rem 1.5rem; }
+      .ch-nav { gap:.4rem; }
+      .ch-btn { padding:.5rem .8rem;font-size:.75rem; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-content { grid-template-columns:1fr;gap:2rem; }
+      .footer-bottom { flex-direction:column;gap:1rem; }
+      .theme-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">충북대 구술생애사</a>
+    <ul class="nav-links">
+      <li><a href="#prologue">프롤로그</a></li>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#stats">통계</a></li>
+      <li><a href="#archive">아카이브</a></li>
+      <li><a href="#themes">주제</a></li>
+      <li><a href="#keywords">키워드</a></li>
+      <li><a href="#deepdive">서사 분석</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        충북대학교 사회과학대학 · 구술생애사 프로젝트 2025
+      </div>
+      <h1 class="hero-title">
+        삶의 목소리,<br>27개의 기록
+        <span>스물일곱 편의 구술이 엮어낸 한국 사회의 초상</span>
+      </h1>
+      <p class="hero-sub">
+        노동자의 땀, 이주민의 강, 청년의 방황, 부모의 침묵,<br>
+        골목의 연대, 소수자의 사랑, 그리고 작은 가게의 시간까지—<br>
+        93만 자의 기록이 27개의 삶으로 되살아납니다.
+      </p>
+    </div>
+    <div class="scroll-ind">
+      <span>SCROLL</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Prologue -->
+  <section id="prologue">
+    <div class="sec-header">
+      <p class="sec-label type-el" data-type-order="0" data-type-text="Prologue">&nbsp;</p>
+      <h2 class="sec-title type-el" data-type-order="1" data-type-text="들리지 않던 목소리를 기록하다" style="color:var(--paper);">&nbsp;</h2>
+    </div>
+    <div class="prol-content">
+      <div class="prol-text">
+        <p class="type-el" data-type-order="2" data-type-text="2025년, 충북대학교 사회과학대학 학생 27명은 녹음기를 들고 사람들을 만나러 나섰습니다. 택배 트럭 위의 노동자, 급식실 조리대 앞의 여성, 메콩강을 건너온 이주여성, 바늘 끝에서 반세기를 버틴 봉제공, 골목 교회의 목사, 비혼을 선택한 청년, 자신의 사랑이 부정당한 성소수자—.">&nbsp;</p>
+        <p class="prol-hl type-el" data-type-order="3" data-type-text="이 아카이브에 담긴 93만 8천 자는 스물일곱 명의 기록자가 수백 시간의 대화 끝에 건져 올린 한국 사회의 가장 솔직한 초상입니다.">&nbsp;</p>
+        <p class="type-el" data-type-order="4" data-type-text="학생들은 단순히 인터뷰를 전사하는 데 그치지 않았습니다. 프롤로그와 에필로그를 직접 쓰고, 구술자의 목소리를 하나의 서사로 재구성했습니다. 그 결과, 27편의 원고는 학술 기록이자 동시에 문학적 논픽션으로서 한 인간의 삶을 온전히 담아내고 있습니다.">&nbsp;</p>
+        <p class="type-el" data-type-order="5" data-type-text="이 디지털 아카이브는 그 27개의 목소리를 보존하고, 더 많은 사람에게 전하기 위해 만들어졌습니다.">&nbsp;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="sec-header">
+      <p class="sec-label">About the Project</p>
+      <h2 class="sec-title">프로젝트 소개</h2>
+    </div>
+    <p class="about-lead">
+      대학생들이 지역의 삶 속으로 들어가 채집한 목소리를, AI라는 새로운 도구로 빚어낸 구술생애사 시리즈입니다.
+      인터뷰 현장에서 길어 올린 이야기의 결을 AI가 다듬어주었지만, 그 안에 깃든 질문과 공감은 학생들의 것입니다.
+      이 기록들이 우리 이웃의 삶을 더 오래, 더 가까이 기억하게 해주길 바랍니다.
+    </p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">AI</div>
+        <h3>AI 기술 — 말에서 책까지,<br>기록의 방식을 바꾸다</h3>
+        <p>레페토 AI 솔루션을 활용하여 수백 페이지의 구술 텍스트를 5~20분 만에 출판 수준의 초고로 변환합니다. 학생들은 전사, 정제, 주제 분석, 서사 구조화의 전 과정을 직접 경험하며, AI는 글쓰기의 물리적 장벽을 낮추되 어떤 질문을 던지고 어떤 맥락을 읽어낼 것인지는 여전히 사람의 몫으로 남깁니다.</p>
+        <div class="about-accent">기술과 인문학적 감수성이 만나는 지점에서 새로운 형태의 기록이 탄생합니다.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">社</div>
+        <h3>사회과학 — 한 사람의 서사에서<br>시대를 읽다</h3>
+        <p>구술생애사는 사회학의 대표적인 질적 연구방법론입니다. 학생들은 반구조화 심층 인터뷰를 설계·수행하면서, 개인의 경험 안에 스며든 사회 구조와 시대적 맥락을 포착합니다. 기획부터 섭외, 인터뷰, 초고 작성, 검수, 편집, 출판에 이르는 7단계 전체가 질적 연구의 실습이자 이론의 체화입니다.</p>
+        <div class="about-accent">한 사람의 생애를 경청하는 일은 그 자체로 사회를 이해하는 가장 깊은 방법입니다.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">力</div>
+        <h3>역량 강화 — 교실 밖에서 쌓은<br>포트폴리오</h3>
+        <p>참여 학생들은 AI 리터러시, 질적 연구 실무, 출판 프로세스, 프로젝트 관리 역량을 동시에 키웁니다. 32명의 학생이 1인 1권의 구술생애사를 자신의 이름으로 완성하며, 인터뷰 설계부터 최종 결과물까지 주도적으로 이끄는 경험은 어떤 분야에 진출하든 핵심 역량이 됩니다.</p>
+        <div class="about-accent">AI 도구를 단순히 사용하는 것을 넘어, 기획과 해석의 주도권은 학생에게 있습니다.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">地</div>
+        <h3>지역·사회 가치 — 사라지기 전에<br>기록하다</h3>
+        <p>27권에서 기록한 43명의 서사는 곧 지역의 정체성이자 공동체의 기억입니다. 서점 유통이 아닌 권별 소량 인쇄(12부) 방식으로, 인터뷰이 본인과 가족, 관련 기관, 아카이브에 전달하는 기록 중심 모델로 운영됩니다. 대학이 지역사회 속으로 들어가 주민의 삶을 경청하고 기록하는 일은 대학의 사회적 책임을 실천하는 방법이기도 합니다.</p>
+        <div class="about-accent">상업적 가치가 아닌 기록 자체의 가치에 집중합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats">
+    <div class="sec-header">
+      <p class="sec-label">By the Numbers</p>
+      <h2 class="sec-title">숫자로 보는 27편의 기록</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">27</div>
+        <div class="stat-label">편의 구술생애사</div>
+        <div class="stat-sub">27명의 작성자, 50명 이상의 인터뷰이</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">938,105</div>
+        <div class="stat-label">한글 글자</div>
+        <div class="stat-sub">총 93만 자, 단행본 10권 분량</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">34,744</div>
+        <div class="stat-label">편당 평균 글자 수</div>
+        <div class="stat-sub">최장 50,872자 · 최단 16,097자</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">개의 대주제</div>
+        <div class="stat-sub">노동 · 이주 · 청년 · 가족 · 공동체 · 정체성 · 자아</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Archive -->
+  <section id="archive">
+    <div class="sec-header">
+      <p class="sec-label">Oral Archives</p>
+      <h2 class="sec-title">구술 아카이브</h2>
+      <p class="sec-desc">27편의 작품을 카드를 클릭하여 자세히 읽어보세요</p>
+    </div>
+
+    <div class="ch-nav">
+      <button class="ch-btn active" data-cat="all">전체 27편</button>
+      <button class="ch-btn" data-cat="labor">노동과 직업 (7)</button>
+      <button class="ch-btn" data-cat="migration">이주·다문화 (3)</button>
+      <button class="ch-btn" data-cat="youth">청년의 진로 (4)</button>
+      <button class="ch-btn" data-cat="family">가족·세대 (4)</button>
+      <button class="ch-btn" data-cat="community">공동체·돌봄 (4)</button>
+      <button class="ch-btn" data-cat="identity">정체성·가치관 (3)</button>
+      <button class="ch-btn" data-cat="selfgrow">취미·자아실현 (2)</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <!-- Themes -->
+  <section id="themes">
+    <div class="sec-header">
+      <p class="sec-label">Thematic Ecosystem</p>
+      <h2 class="sec-title" style="color:var(--paper);">7개의 주제가 그리는 한국 사회의 지도</h2>
+      <p class="sec-desc">27편의 구술생애사가 비추는 한국 사회의 다층적 단면</p>
+    </div>
+    <div class="theme-grid">
+      <div class="theme-node">
+        <div class="count">7</div>
+        <h4>노동과 직업의 세계</h4>
+        <p>택배 노동자, 급식 조리실무사, 봉제공, 자영업자—보이지 않는 곳에서 세상을 돌아가게 하는 손들의 기록</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">3</div>
+        <h4>이주와 다문화의 경험</h4>
+        <p>메콩강을 건너, 러시아에서 온, 음성군에 정착한—국경을 넘어온 사람들의 적응과 연대</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">4</div>
+        <h4>청년의 진로와 방황</h4>
+        <p>"저도 잘 모르겠어요"—불확실한 미래 앞에서 각자의 돌을 놓으며 길을 만드는 청년들</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">4</div>
+        <h4>가족과 세대의 서사</h4>
+        <p>말하지 않았던 시간, 대신 살아낸 시간—부모 세대의 삶을 자녀 세대가 기록하다</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">4</div>
+        <h4>공동체와 돌봄의 연대</h4>
+        <p>제도의 빈틈을 사람이 먼저 메우는 골목—마을, 교회, 봉사 현장의 이야기</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">3</div>
+        <h4>정체성과 가치관</h4>
+        <p>비혼, 성소수자, 남성성—나를 규정하는 세상의 틀과 그 밖을 향한 용기</p>
+      </div>
+      <div class="theme-node">
+        <div class="count">2</div>
+        <h4>취미와 자아실현</h4>
+        <p>K-pop 팬 활동과 그림책방—열정이 이끈 자기 발견의 기록</p>
+      </div>
+    </div>
+    <div class="theme-quote">
+      <blockquote>
+        "이들은 하루 수백 개의 물건을 정확한 주소로 배달하지만,<br>
+        법과 제도 안에서는 여전히 '노동자'로 온전히 인정받지 못한 채<br>
+        경계에 서 있습니다."
+      </blockquote>
+      <cite>— 「노동자로 인정받는 그날까지」 중에서</cite>
+    </div>
+  </section>
+
+  <!-- Keywords -->
+  <section id="keywords">
+    <div class="sec-header">
+      <p class="sec-label">Keyword Cloud</p>
+      <h2 class="sec-title">27편을 관통하는 키워드</h2>
+      <p class="sec-desc">전체 텍스트에서 추출한 핵심 키워드와 출현 빈도</p>
+    </div>
+    <div class="kw-cloud">
+      <span class="kw-tag lg">삶 909</span>
+      <span class="kw-tag lg">학교 1,002</span>
+      <span class="kw-tag lg">노동 437</span>
+      <span class="kw-tag md">사회 709</span>
+      <span class="kw-tag md">가족 349</span>
+      <span class="kw-tag md">사랑 331</span>
+      <span class="kw-tag md">기억 459</span>
+      <span class="kw-tag md">경험 440</span>
+      <span class="kw-tag md">관계 427</span>
+      <span class="kw-tag">봉사 417</span>
+      <span class="kw-tag">아버지 360</span>
+      <span class="kw-tag">부모 312</span>
+      <span class="kw-tag">결혼 285</span>
+      <span class="kw-tag">마을 271</span>
+      <span class="kw-tag">꿈 235</span>
+      <span class="kw-tag">어머니 209</span>
+      <span class="kw-tag">교육 199</span>
+      <span class="kw-tag">문화 170</span>
+      <span class="kw-tag">성장 152</span>
+      <span class="kw-tag">이주 142</span>
+      <span class="kw-tag">공동체 127</span>
+      <span class="kw-tag">여성 122</span>
+      <span class="kw-tag">돌봄 103</span>
+      <span class="kw-tag">비혼 94</span>
+      <span class="kw-tag">청년 86</span>
+      <span class="kw-tag">희망 62</span>
+      <span class="kw-tag">차별 48</span>
+    </div>
+  </section>
+
+  <!-- Deep Dive: 서사 분석 -->
+  <section id="deepdive">
+    <div class="sec-header">
+      <p class="sec-label">Narrative Analysis · Deep Dive</p>
+      <h2 class="sec-title">구술생애사 서사 분석</h2>
+      <p class="sec-desc">올가의 일상적 리듬과 삶의 태도를 통해 배우는 구술생애사 읽기의 방법</p>
+    </div>
+    <div class="dd-container">
+      <p class="dd-intro">
+        구술생애사는 거창한 역사적 지표 뒤에 가려진 '평범한 개인'의 목소리를 복원하여,
+        역사를 입체적인 서사로 재구성하는 작업입니다.<br>
+        충북 청주에서 러시아어 어학원 '라도스띠(기쁨)'를 운영하는 <strong>올가</strong>의 기록을 통해,
+        한 이주민 여성이 낯선 땅에서 자신만의 삶의 질서를 구축해온 과정을 분석합니다.
+      </p>
+
+      <div class="dd-card">
+        <div class="dd-card-label">Chapter 1</div>
+        <h3>'사건' 너머의 '일상'을 보라</h3>
+        <p>우리는 한 사람의 삶을 이주, 결혼, 출산과 같은 굵직한 사건으로만 기억하려 합니다. 그러나 구술생애사의 핵심은 사건 사이를 메우는 '평범한 반복' 속에서 진짜 삶의 동력을 찾는 데 있습니다.</p>
+        <p>'이주민', '다문화'라는 라벨은 한 개인의 복잡한 서사를 행정과 통계의 범주로 단순화하는 위험이 있습니다. 올가는 공항에서 도움을 요청했을 때 돌아온 냉담한 거절의 기억에 매몰되지 않고, 스스로 길을 개척하며 '기쁨(Radosti)'을 전파하는 교육자로 거듭났습니다.</p>
+        <div class="dd-quote">라벨을 걷어내고 그녀의 문장에 머무를 때, 비로소 한 명의 단단한 생활인이 보이기 시작합니다.</div>
+      </div>
+
+      <div class="dd-card">
+        <div class="dd-card-label">Chapter 2</div>
+        <h3>시간의 질서: 올가의 '일상적 리듬'</h3>
+        <p>올가의 하루는 '책임'과 '질서'로 채워져 있습니다. 아침 9시 아이 등원, 10시 정각 학원 도착, 저녁 퇴근 후 육아, 밤 10시 이후 아이를 재운 뒤 다시 학원으로 나가 홀로 목소리를 녹음하는 일과.</p>
+        <p>특히 밤늦은 녹음 작업은 "아이 때문에 집에서 할 수 없고, 낮에는 소음 때문에 불가능한" 환경적 제약을 정면으로 돌파하는 올가만의 치열한 삶의 태도를 보여줍니다.</p>
+        <div class="dd-quote">매일의 반복은 단순한 지루함이 아니라, 낯선 땅에서 무너지지 않고 자신을 지탱해온 가장 강력한 구조가 됩니다.</div>
+      </div>
+
+      <div class="dd-card">
+        <div class="dd-card-label">Chapter 3</div>
+        <h3>생애사적 사건의 재해석</h3>
+        <p><strong>한국 이주</strong> — 엄마를 따라온 한 달간의 여행이 겉으로 보이는 정보라면, 서사적 의미는 공항에서의 냉혹한 거절을 견디며 페이스북에 직접 구인 글을 올린 '주체적 선택'입니다.</p>
+        <p><strong>국제 결혼</strong> — 언어 교류 앱을 통한 만남이라는 정보 뒤에는, 계산적인 조건보다 "함께 있는 모습이 불편하지 않은가"라는 자신의 직관을 믿은 단단한 자기 신뢰가 있습니다.</p>
+        <p><strong>출산</strong> — 출근 준비 중 양수가 터진 긴박한 순간에도 학원에 전화를 걸어 "저 오늘 학원 못 가요, 지금 병원 가요!"라고 외친 에피소드는 책임감이 본능에 가까움을 증명합니다.</p>
+        <div class="dd-quote">인생의 큰 변화들은 대단한 결심의 결과라기보다, 눈앞의 길을 묵묵히 따라가며 만들어낸 '선택의 누적'이었습니다.</div>
+      </div>
+
+      <div class="dd-card">
+        <div class="dd-card-label">Chapter 4</div>
+        <h3>삶의 철학: "하루가 오면, 먹을 것도 온다"</h3>
+        <p>올가의 삶 전체를 관통하는 러시아 속담 <em>'Будет день — будет и пища'</em>는 막연한 방관이 아니라, 오늘에 집중함으로써 내일을 살아낼 힘을 얻는 적극적 생존 전략입니다.</p>
+        <p>병원에서 의학 용어가 낯설어도 "다르게 설명해달라"고 당당히 요구하는 현실적 낙관주의, 소리의 리듬과 억양을 느끼며 실질적 소통 방식을 익힌 감각 중심의 적응 전략, 그리고 수익이 나지 않는 대형 행사를 기획하면서도 학원을 아이들의 '기쁨'이 피어나는 공간으로 정의하는 유연한 소명 의식이 그녀의 철학을 이룹니다.</p>
+        <div class="dd-quote">이러한 낙관주의는 냉혹한 거절을 통과하여 만들어진 단단한 결과물입니다.</div>
+      </div>
+
+      <h3 style="font-family:'Noto Serif KR',serif;text-align:center;font-size:1.3rem;margin:4rem 0 2rem;color:var(--ink);">구술생애사 분석의 3대 원칙</h3>
+
+      <div class="dd-principles">
+        <div class="dd-principle">
+          <div class="dd-p-num">01</div>
+          <h4>라벨을 제거하고<br>'사람'을 보라</h4>
+          <p>'러시아인 원장'이라는 배경 이전에, 밤늦게까지 녹음 작업을 자처하는 한 개인의 고유한 열정에 주목하라</p>
+        </div>
+        <div class="dd-principle">
+          <div class="dd-p-num">02</div>
+          <h4>'반복되는 하루'의<br>임팩트에 주목하라</h4>
+          <p>한 번의 거창한 성공보다 매일의 등원 전쟁과 밤늦은 업무 마무리라는 '지속성'이 그 사람의 본질을 설명한다</p>
+        </div>
+        <div class="dd-principle">
+          <div class="dd-p-num">03</div>
+          <h4>핵심 키워드를<br>서사의 뼈대로 삼으라</h4>
+          <p>올가의 '라도스띠(기쁨)'처럼, 구술자가 자신의 삶을 정의하는 한 단어가 생애 전체와 어떻게 연결되는지 추적하라</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">삶의 목소리, 27개의 기록</div>
+        <p class="footer-desc">
+          충북대학교 사회과학대학 학생들이 수행한 구술생애사 프로젝트의 디지털 아카이브입니다.
+          27편의 원고에 담긴 93만 자의 기록은 한국 사회의 다양한 삶을 비추는 거울이며,
+          들리지 않던 목소리를 세상에 전하는 통로입니다.
+        </p>
+      </div>
+      <div class="footer-section">
+        <h4>주제 분류</h4>
+        <ul>
+          <li><a href="#archive" onclick="filterCat('labor')">노동과 직업</a></li>
+          <li><a href="#archive" onclick="filterCat('migration')">이주·다문화</a></li>
+          <li><a href="#archive" onclick="filterCat('youth')">청년의 진로</a></li>
+          <li><a href="#archive" onclick="filterCat('family')">가족·세대</a></li>
+          <li><a href="#archive" onclick="filterCat('community')">공동체·돌봄</a></li>
+          <li><a href="#archive" onclick="filterCat('identity')">정체성·가치관</a></li>
+          <li><a href="#archive" onclick="filterCat('selfgrow')">취미·자아실현</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>아카이브</h4>
+        <ul>
+          <li><a href="#prologue">프롤로그</a></li>
+          <li><a href="#about">프로젝트 소개</a></li>
+          <li><a href="#stats">통계</a></li>
+          <li><a href="#archive">구술 기록</a></li>
+          <li><a href="#themes">주제 분석</a></li>
+          <li><a href="#keywords">키워드</a></li>
+          <li><a href="#deepdive">서사 분석</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>프로젝트</h4>
+        <ul>
+          <li><a href="#">충북대학교</a></li>
+          <li><a href="#">사회과학대학</a></li>
+          <li><a href="#">사회학과</a></li>
+          <li><a href="#">심리학과</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 충북대학교 구술생애사 디지털 아카이브</p>
+      <div class="footer-credits">
+        <span>Oral Life History Project</span>
+        <span>AI-Powered Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-header">
+        <div class="modal-av" id="mAvatar">文</div>
+        <h3 class="modal-name" id="mName">제목</h3>
+        <p class="modal-sub" id="mSub">부제</p>
+        <span class="modal-cat-badge" id="mCat">카테고리</span>
+      </div>
+      <div class="modal-body" id="mBody"></div>
+      <div class="modal-tags" id="mTags"></div>
+    </div>
+  </div>
+
+<script>
+// === DATA ===
+const works = [
+  {
+    id:'sikpan', avatar:'食', title:'식판 위의 하루', writer:'김동건',
+    sub:'학교 급식실 속 조리실무사의 노동과 삶을 기록하다', cat:'labor', catName:'노동과 직업',
+    chars:'50,872', quote:'아이들이 맛있게 먹는 모습을 보는 순간이, 그날의 고통을 잠시 잊게 해준다고 말했습니다.',
+    content:`<p>학교의 점심시간은 언제나 웃음과 숟가락 부딪히는 소리로 가득합니다. 아이들은 줄을 서서 식판을 받아들고, 국 한 숟가락과 반찬 한 젓가락에 얼굴이 환해집니다. 그러나 그 식판 위에 담긴 밥 한 공기가 나오기까지, 보이지 않는 노동이 있습니다.</p>
+    <p class="hl-quote">이번에 만난 한 조리실무사는 유독 '보람'이라는 말을 자주 꺼냈습니다. 아이들이 맛있게 먹는 모습을 보는 순간이, 그날의 고통을 잠시 잊게 해준다고 말했습니다.</p>
+    <p>이 책은 장ㅇㅇ 조리실무사, 우미연 조리실무사, 박명숙 수석, 정승희 부지부장 등 4인의 조리실무사를 인터뷰하여 급식실의 실상을 조명합니다. 비정규직 여성 노동의 현실, 뜨거운 조리대 앞에서 보내는 하루의 무게를 기록합니다.</p>`,
+    tags:['급식실','조리실무사','여성노동','비정규직','학교','돌봄노동']
+  },
+  {
+    id:'mekong', avatar:'江', title:'메콩강을 건너, 봄을 맞이하다', writer:'김광중',
+    sub:'한 이주여성의 삶과 연대의 기록', cat:'migration', catName:'이주·다문화',
+    chars:'48,146', quote:'사람의 마음속에는 저마다 지워지지 않는 풍경이 하나씩 있다. 내게는 껌뽕짬이라는 이름의 땅이다.',
+    content:`<p>사람의 마음속에는 저마다 지워지지 않는 풍경이 하나씩 있다. 내게는 껌뽕짬이라는 이름의 땅이다. 캄보디아에 있는 내 고향.</p>
+    <p class="hl-quote">부모님의 농사일을 돕는 것이 나의 첫 번째 의무였고, 그 무게는 결국 나를 학교 밖으로 밀어냈다. 열다섯 살에 돈을 벌기 위해 프놈펜으로 향했다.</p>
+    <p>이 책은 캄보디아 출신 이주여성이 메콩강을 건너 한국에 정착하기까지의 과정, 그리고 이주민으로서 한국 사회에서 겪는 연대와 고립을 기록합니다. 45개의 직접 인용이 담긴 생생한 구술이 특징입니다.</p>`,
+    tags:['이주여성','캄보디아','메콩강','다문화','연대','정체성']
+  },
+  {
+    id:'sangdam', avatar:'心', title:'비공식 상담사', writer:'강병수',
+    sub:'마음을 어루만지는 공간과 사람에 대한 기록', cat:'community', catName:'공동체·돌봄',
+    chars:'45,942', quote:'제가 먼저 베푸는 호의는 거리감을 깨뜨릴 수 있기에, 적당한 거리를 유지합니다.',
+    content:`<p>이 책은 카페, 병원, 리커샵·위스키 바라는 세 공간에서 비공식적으로 사람들의 마음을 어루만지는 이들의 이야기를 담고 있습니다.</p>
+    <p class="hl-quote">점심시간에 오는 직장인분들은 대부분 선생님들이라 포장해서 가시는 경우가 많아요. 반면 아주머니 손님들은 자리에 앉아 한참 동안 수다를 떨다 가십니다.</p>
+    <p>카페 사장의 관찰, 의사의 공감, 리커샵과 위스키 바 주인의 한 잔—제도적 상담 바깥에서 이루어지는 비공식적 돌봄의 풍경을 세 공간, 4부 구성으로 기록합니다.</p>`,
+    tags:['카페','상담','돌봄','공감','리커샵','비공식']
+  },
+  {
+    id:'banghwang', avatar:'彷', title:'나의 방황은', writer:'유효정',
+    sub:'경로를 잃은 청년들의 이야기', cat:'youth', catName:'청년의 진로',
+    chars:'45,298', quote:'"저도 잘 모르겠어요." "그냥 이렇게 된 것 같아요." "확신은 없는데, 일단은요."',
+    content:`<p>이 책을 쓰게 된 것은 세 명의 청년을 만나면서부터였다. 정확히는, 그들의 이야기를 듣는 동안 계속해서 비슷한 문장들이 반복된다는 사실을 알아차리면서부터였다.</p>
+    <p class="hl-quote">"저도 잘 모르겠어요." "그냥 이렇게 된 것 같아요." "확신은 없는데, 일단은요." 세 사람은 서로 다른 국면에 서 있었지만, 자신의 상황을 설명할 때 쓰는 언어는 묘하게 닮아 있었다.</p>
+    <p>졸업 후 취업의 문에 가로막힌 정원, 꿈을 위해 휴학을 고민하는 서미, 졸업을 앞두고 진로를 고민하는 시하. 세 청년의 방황과 모색을 기록합니다.</p>`,
+    tags:['청년','진로','방황','취업','워킹홀리데이','불확실성']
+  },
+  {
+    id:'yesun', avatar:'歲', title:'예순 바퀴의 삶 그리고 집', writer:'한승희',
+    sub:'60대 두 사람이 그려낸 감곡의 시간', cat:'family', catName:'가족·세대',
+    chars:'43,927', quote:'이들의 평범한 일상 속에는 한국 사회 전반의 근현대사가 고스란히 스며 있습니다.',
+    content:`<p>새김 씨와 꽃남 씨. 두 사람의 삶은 충북 감곡이라는 작은 마을에서 교차합니다.</p>
+    <p class="hl-quote">새김 씨의 삶에서는 전쟁이 남긴 상처, 농촌의 가난, 교육을 향한 열망, 노동을 따라 이동해야 했던 청춘의 시간들, 그리고 다시 고향으로 돌아와 뿌리를 내리는 과정이 보입니다.</p>
+    <p>도시와 농촌, 개발과 생존, 이동과 정착 사이에서 흔들려 온 한 마을의 초상. 두 사람의 예순 바퀴가 그리는 한국 근현대사의 축소판입니다.</p>`,
+    tags:['감곡','60대','근현대사','농촌','가족','고향']
+  },
+  {
+    id:'taekbae', avatar:'配', title:'노동자로 인정받는 그날까지', writer:'민성원',
+    sub:'배송에 담긴 택배 노동자들의 치열한 삶', cat:'labor', catName:'노동과 직업',
+    chars:'43,493', quote:'우리가 너무 쉽게 누리는 빠른 배송의 이면에는, 오랫동안 너무 당연하게 여겨져 온 희생이 있습니다.',
+    content:`<p>이 책은 이복규·박범석 두 택배 노동자의 목소리를 통해 택배 산업의 구조적 문제를 조명합니다.</p>
+    <p class="hl-quote">이들은 하루 수백 개의 물건을 정확한 주소로 배달하지만, 법과 제도 안에서는 여전히 '노동자'로 온전히 인정받지 못한 채 경계에 서 있습니다.</p>
+    <p>개인사업자라는 이름 아래 감춰진 위탁 구조, 과로와 산재의 현실, 그럼에도 길 위에서 하루를 버티는 사람들의 이야기입니다.</p>`,
+    tags:['택배','노동자','과로','위탁구조','배송','노동권']
+  },
+  {
+    id:'gabot', avatar:'甲', title:'갑옷 입은 남자들', writer:'성지은',
+    sub:'"자기관리"라는 이름의 압박에 대하여', cat:'identity', catName:'정체성·가치관',
+    chars:'42,959', quote:'나는 정말 나의 만족을 위해 몸을 가꾸고 있는가, 아니면 타인의 시선 속에서 살아남기 위해서인가.',
+    content:`<p>이 글은 남성성을 공격하거나 운동 문화를 비난하기 위한 것이 아닙니다. 오히려 너무 오랫동안 '괜찮은 척', '강한 척' 버텨야 했던 남성 개인의 심리적 현실에 가까이 다가가려는 시도입니다.</p>
+    <p class="hl-quote">삶의 다른 영역에서 통제감을 잃었을 때, 남성들은 유일하게 손에 쥘 수 있는 영역인 자신의 몸으로 향한다.</p>
+    <p>직장인, 대학생, 체육관 관계자 세 명의 인터뷰를 통해 '피지컬'에 갇힌 남성성의 이면을 탐구합니다.</p>`,
+    tags:['남성성','자기관리','운동','심리','사회학','몸']
+  },
+  {
+    id:'eoreun', avatar:'母', title:'어른이 되던 시간', writer:'정호수',
+    sub:'한 여자의 선택과 삶의 기록', cat:'family', catName:'가족·세대',
+    chars:'40,656', quote:'나는 오랫동안 엄마를 안다고 생각하며 살아왔다. 하지만 그 앎은 언제나 "엄마"라는 역할의 울타리 안에 머물러 있었다.',
+    content:`<p>딸이 어머니의 생애를 기록합니다. 어린 시절의 가난, 언니의 이혼이 남긴 상처, 야간학교와 공장을 오가던 청춘, 그리고 교사로 다시 시작한 삶.</p>
+    <p class="hl-quote">언니의 이혼은 우리 집에 아주 큰 상처였어. 1984년, 이혼이라는 단어가 쉽게 나오는 때가 아니었고, 산골마을에 이혼 1호라는 딱지가 우리 집에 늘 따라다니는 기분이 들었다.</p>
+    <p>한 여성의 선택과 버팀의 역사를, 가장 가까운 사람이 가장 정성스럽게 기록한 작품입니다.</p>`,
+    tags:['어머니','세대','교사','가족사','여성','성장']
+  },
+  {
+    id:'bom', avatar:'春', title:'우리의 봄은 너희였다', writer:'최한별',
+    sub:'우충근·전송월 어르신 부부의 인생 기록', cat:'family', catName:'가족·세대',
+    chars:'40,151', quote:'젊은 날엔 흙 위에서 살길을 찾았고, 나이 들어서는 흙 속에서 물길을 찾아냈다.',
+    content:`<p>우충근·전송월 어르신 부부의 인생을 기록한 이야기. 사실은 한 세대이자 우리나라가 성장해온 기록이기도 합니다.</p>
+    <p class="hl-quote">너희가 지금 누리는 밥 한 끼, 밤에 마음 놓고 켤 수 있는 불빛 하나가 얼마나 귀한 것이었는지, 내 어린 시절의 나는 미처 몰랐다.</p>
+    <p>말하지 못했던 시간을 대신 말해주는 기록. 부모라는 이름으로, 아무도 알아주지 않아도 하루를 고단히 살아온 삶에 대한 작은 위로입니다.</p>`,
+    tags:['어르신','부부','근현대사','농촌','전쟁세대','가족']
+  },
+  {
+    id:'olga', avatar:'О', title:'하루가 오면, 먹을 것도 온다', writer:'최지아',
+    sub:'청주의 러시아어 어학원 올가 선생님의 생애사', cat:'migration', catName:'이주·다문화',
+    chars:'37,826', quote:'하루빨리 전쟁이 끝나서, 예전처럼 자유롭게 고향 가는 하늘길이 다시 열렸으면 좋겠어요.',
+    content:`<p>러시아 속담 "하루가 오면, 먹을 것도 온다(Будет день — будет и пища)"를 삶의 모토로 살아온 올가 선생님의 이야기.</p>
+    <p class="hl-quote">갈 수 있다는 사실 자체가 당연했어요. '이번에는 못 가도 다음에 가면 되지'라고 생각할 수 있었는데, 지금은 그 '다음'이 언제인지 알 수 없어요.</p>
+    <p>한국에 정착한 이유, 국제결혼의 결심, 어학원을 운영하며 마주한 일상, 그리고 전쟁으로 막힌 고향 가는 길. 9장으로 구성된 한 이주 여성의 온전한 삶의 기록입니다.</p>`,
+    tags:['러시아','이주','어학원','국제결혼','청주','고향']
+  },
+  {
+    id:'sangrok', avatar:'鐘', title:'우리는 서로의 이름을 다 압니다', writer:'고유민',
+    sub:'청주 상록수교회, 골목의 비상연락망 이야기', cat:'community', catName:'공동체·돌봄',
+    chars:'37,389', quote:'이 골목에서는 대부분 서로의 이름을 안다. 급한 일이 생기면 사람들은 제도가 아니라, 먼저 전화기 속 이름을 찾는다.',
+    content:`<p>이 골목에서는 대부분 서로의 이름을 안다. 누가 어느 집에 사는지, 며칠째 얼굴이 보이지 않는지까지도 자연스럽게 안다.</p>
+    <p class="hl-quote">112나 119보다 먼저 울리는 전화. 공적인 도움의 손길이 닿기 전, 사람이 먼저 움직이던 자리. 제도가 놓친 틈을 메우는 골목의 비상연락망에 대한 기록이다.</p>
+    <p>박보규 목사의 19년 밥상공동체, 청년 박건의 세대를 잇는 헌신. 매일 아침 6시에 시작되는 돌봄의 풍경을 기록합니다.</p>`,
+    tags:['교회','공동체','골목','돌봄','청주','밥상']
+  },
+  {
+    id:'aidol', avatar:'児', title:'오늘도 아이들 사이에서 자라는 중입니다', writer:'유예림',
+    sub:'아동 돌봄을 준비하는 청년의 삶, 감정, 배움', cat:'labor', catName:'노동과 직업',
+    chars:'35,701', quote:'작은 손을 잡아주는 일 뒤에는 끝없이 이어지는 책임, 순간순간 내려야 하는 판단이 동시에 요구된다.',
+    content:`<p>어린이집 교사의 길을 걷기 위해 학점은행제의 문을 두드린 한 청년의 이야기.</p>
+    <p class="hl-quote">제 삶의 지도가 처음부터 아이들을 향해 있지 않았습니다. 오히려 인생의 가장 중요한 결정은 전혀 다른 길을 걷고 있던 중에 우연히 찾아왔습니다.</p>
+    <p>문헌정보학에서 청소년교육복지상담학으로 전과하기까지, 돌봄 현장에서 마주한 감정의 무게를 36개의 직접 인용과 함께 기록합니다.</p>`,
+    tags:['아동돌봄','어린이집','보육교사','청년','진로전환','감정노동']
+  },
+  {
+    id:'sarang', avatar:'愛', title:'우리의 사랑이 부정될 때', writer:'이환희',
+    sub:'성소수자의 청소년기 성 지향성 부정 경험', cat:'identity', catName:'정체성·가치관',
+    chars:'35,580', quote:'정상성의 범주에 끼워 맞춰지는 순간, 성소수자의 청소년기는 삶을 배우는 시간이 아니라 숨는 법을 배우는 시간이 된다.',
+    content:`<p>세 명의 성소수자 참여자가 자신의 청소년기 경험을 구술합니다. 성 지향성을 자각하고, 부정당하고, 숨겨야 했던 시간의 기록.</p>
+    <p class="hl-quote">정상성의 범주에 끼워 맞춰지는 순간, 성소수자의 청소년기는 삶을 배우는 시간이 아니라 숨는 법을 배우는 시간이 된다. 그것이 이 시기의 가장 큰 손실이다.</p>
+    <p>커밍아웃, 혐오의 경험, 미디어 속 재현, 그리고 "그때의 나에게, 지금의 너에게" 보내는 메시지까지. 13개의 장으로 구성된 심층적 기록입니다.</p>`,
+    tags:['성소수자','커밍아웃','청소년기','정체성','혐오','사랑']
+  },
+  {
+    id:'kongseal', avatar:'豆', title:'나의 콩세알 이야기', writer:'김보란',
+    sub:'충북대 생협 학생위원장으로서의 삶 기록', cat:'labor', catName:'노동과 직업',
+    chars:'35,259', quote:'어떤 일이든 제가 항상 1등을 해야만 했어요. 남들이 하는 건 저도 다 해봐야 직성이 풀리는 마음이 있었죠.',
+    content:`<p>이사 온 애가 동네를 휘어잡는다는 소문의 주인공. 초등학교 반장에서 충북대 생협 학생위원장까지, 한 청년의 리더십 성장기.</p>
+    <p class="hl-quote">생협에서 마주한 첫 번째 벽부터, 잘못 꿰어진 첫 단추, 전국연합회 활동, 한일교류 프로그램, 그리고 생협을 바라보던 가치관의 변화까지.</p>
+    <p>조직을 이끈다는 것의 무게, 동료와의 갈등, 그리고 "콩세알" 같은 작은 존재가 만들어내는 변화를 기록합니다.</p>`,
+    tags:['생협','학생위원장','리더십','대학','협동조합','성장']
+  },
+  {
+    id:'naeil', avatar:'村', title:'서로의 내일이 되어준다는 것', writer:'오나연',
+    sub:'관저동 마을활동가 여성들의 상호돌봄 기록', cat:'community', catName:'공동체·돌봄',
+    chars:'35,043', quote:'자본이 돌봄을 완벽하게 상품화해내는 동안, 정작 우리는 왜 더 외로워지는가?',
+    content:`<p>대전 관저동에서 상호돌봄 시스템을 설계하는 여성 마을활동가들의 기록.</p>
+    <p class="hl-quote">"그래, 너희가 마음껏 놀 곳을 엄마가 꼭 다시 찾아줄게." 사적인 돌봄의 무게를 홀로 짊어진 채 개별적인 해결을 강요받던 여성들이 공적 시스템으로 전환해낸 이야기.</p>
+    <p>관계를 기획하는 '소프트웨어' 권수영과, 권리를 사수하는 '하드웨어' 이재숙. 두 여성이 일궈낸 25년의 변화를 기록합니다.</p>`,
+    tags:['마을활동','돌봄','여성','공동체','관저동','상호돌봄']
+  },
+  {
+    id:'bihon', avatar:'獨', title:'관짝은 일인용, 삶은 자율', writer:'김윤정',
+    sub:'가부장제의 궤도를 이탈하여 나만의 안식처를 찾기까지', cat:'identity', catName:'정체성·가치관',
+    chars:'34,049', quote:'비혼주의자는 단순히 결혼을 "못 하는 것"이 아니라 자신의 삶에 결혼이라는 제도를 들이지 않기로 "결정한" 사람이다.',
+    content:`<p>비혼주의자 김동연 씨와 3시간 동안 마주 앉아 들은 이야기. 단순히 '결혼을 안 하겠다'는 선언이 아니라, 자신의 삶을 주체적으로 설계하는 한 개인의 초상.</p>
+    <p class="hl-quote">인간관계를 '승객이 타고 내리는 버스'에 비유하며 타인에게 집착하지 않는 면모를 보이면서도, 보호가 필요한 아이를 입양해 좋은 부모가 되고 싶다는 따뜻한 미래를 그리는 사람.</p>
+    <p>가부장제에 대한 반감, 비혼의 결심, 일상과 취미, 연애관, 그리고 미래 설계까지. 비혼주의자의 삶을 입체적으로 기록합니다.</p>`,
+    tags:['비혼','가부장제','독립','연애','가치관','자율']
+  },
+  {
+    id:'kkot', avatar:'花', title:'충북대 사회과학대학이라는, 한 송이의 꽃', writer:'김태환',
+    sub:'5개 학과 학생회장이 말하는 우리 학과 이야기', cat:'youth', catName:'청년의 진로',
+    chars:'32,283', quote:'사회학은 우리가 발 딛고 사는 이 세상을 더 깊이 이해하게 해주는 학문이라 소개하고 싶습니다.',
+    content:`<p>사회학과, 심리학과, 행정학과, 경제학과, 정치외교학과. 충북대 사회과학대학 5개 학과 학생회장들의 구술을 엮은 기록.</p>
+    <p class="hl-quote">"사회학과의 꽃"이라고 불릴 정도로 큰 행사인 학술제, 심리학과의 수평적 선후배 문화, 과방에서 나누는 시시콜콜한 일상 이야기까지.</p>
+    <p>각 학과의 독특한 문화와 정체성을 학생회장의 목소리로 전하는, 대학생 일상의 아카이브입니다.</p>`,
+    tags:['대학','학과','학생회','사회과학','문화','충북대']
+  },
+  {
+    id:'ongi', avatar:'溫', title:'작은 온기가 퍼져나가는 순간', writer:'장예슬',
+    sub:'충북대 봉사자들이 나눈 온기의 기록', cat:'community', catName:'공동체·돌봄',
+    chars:'31,116', quote:'봉사라는 게 거창한 결심에서 시작된 게 아니었어요. 어느새 제 삶의 일부가 되어 있었던 거죠.',
+    content:`<p>충북대학교 RCY 봉사자 최원혁, 이윤서, 안홍자 세 명의 자원봉사 경험을 기록합니다.</p>
+    <p class="hl-quote">돌이켜보면, 봉사라는 게 거창한 결심이나 명확한 동기에서 시작된 게 아니었어요. 호기심으로 심은 작은 씨앗이 자라서, 지금은 제 삶의 일부가 되어 있었던 거죠.</p>
+    <p>작은 도서관에서 시작된 나눔, 연탄 나르기만이 아닌 봉사의 다양한 모습, 나눔으로 완성되어가는 교향곡까지. 숫자의 기록 너머 온기를 나누는 순간들입니다.</p>`,
+    tags:['봉사','RCY','자원봉사','대학생','나눔','공동체']
+  },
+  {
+    id:'gongmu', avatar:'官', title:'공무원으로 살아가는 중입니다', writer:'김민재',
+    sub:'공직자로 살아가는 청년의 삶을 조명하다', cat:'labor', catName:'노동과 직업',
+    chars:'31,025', quote:'보이지 않는 결과를 향해 나아가는 것은 어둠 속에서 불빛 하나 없이 걷는 것과 같았다.',
+    content:`<p>고등학생 때부터 공무원을 준비해 합격한 한 청년의 이야기. 공부, 합격, 그리고 실제 공직 생활의 현실.</p>
+    <p class="hl-quote">첫 출근을 앞둔 날 밤, 처음이라는 설렘과 새로운 시작에 대한 기대감으로 가슴이 두근거렸다. 동시에 첫 사회생활을 과연 잘 해낼 수 있을까 하는 걱정과 긴장감도 컸다.</p>
+    <p>계획표를 지키며 집중력을 키운 수험 시절, 별도의 교육 없이 바로 투입된 첫 업무, 그리고 공직자로서의 가치관을 찾아가는 과정을 기록합니다.</p>`,
+    tags:['공무원','청년','수험','공직','첫직장','성장']
+  },
+  {
+    id:'jachi', avatar:'治', title:'우리가 지나온 자리들', writer:'이도은',
+    sub:'학생 자치 기구에 대한 세 사람의 기록', cat:'youth', catName:'청년의 진로',
+    chars:'27,555', quote:'학생자치기구를 마무리한 세 사람은 갑작스럽게 찾아온 여유를 각자의 방식으로 맞이하고 있다.',
+    content:`<p>학생 자치 기구 활동 경험자 세 명의 성장과 번아웃, 그리고 그 이후의 이야기.</p>
+    <p class="hl-quote">학생회를 하면 바쁘기도 하고 새로운 사람들도 정말 많이 만나는데, 내년에는 그러지 않을 테니 뭔가 많이 달라질 것 같아요. 계속해서 무언가를 만들어가고, 다 같이 추억을 쌓는 게 정말 좋았거든요.</p>
+    <p>시작 계기, 역할의 무게, 보이지 않는 노동의 시간, 구조적 한계, 그리고 이 경험이 남긴 것. 8장 구성으로 학생자치의 이면을 조명합니다.</p>`,
+    tags:['학생자치','번아웃','대학','리더십','성장','책임']
+  },
+  {
+    id:'fan', avatar:'★', title:'특별하게, 나를 알아가는 중입니다', writer:'임예은',
+    sub:'K-pop 팬 활동을 통해 마주한 "진짜 나"의 기록', cat:'selfgrow', catName:'취미·자아실현',
+    chars:'27,398', quote:'"저에게 아이돌은 유일한 도피처이자 안식처였습니다."',
+    content:`<p>어릴 적 외향적이었던 아이가 K-pop 팬 활동을 통해 '진짜 나'를 발견하는 과정.</p>
+    <p class="hl-quote">K-pop과의 첫 만남, 공백기와 새로운 시작, 사뭇 다른 시선들 속에서 "제2의 가족"을 만나고, 미국에서도 K-pop을 이어가며, 비로소 마주한 '나'.</p>
+    <p>일방적이지 않은 팬과 아이돌의 관계, 팬 활동이 가져온 자아 발견. "과거의 나에게" 보내는 편지로 마무리되는 성장 서사입니다.</p>`,
+    tags:['K-pop','팬활동','자아발견','아이돌','성장','문화']
+  },
+  {
+    id:'jangsa', avatar:'商', title:'장사가 인생이 될 줄은 몰랐습니다', writer:'문지원',
+    sub:'베테랑 자영업자 3인의 생존 기록과 일의 철학', cat:'labor', catName:'노동과 직업',
+    chars:'27,372', quote:'내 삶의 항로는 두 개의 바다로 나뉜다. 사업을 시작하기 전의 바다와, 그 후의 바다.',
+    content:`<p>수입유통업, 금형 기술, 요식업—세 자영업자의 수십 년 생존기.</p>
+    <p class="hl-quote">심리적 좌절감의 파도가 나를 덮치려 할 때, 나를 일으켜 세운 가장 큰 동력은 가족이다. 삶을 지탱하는 힘은 결국 그 뿌리로 돌아가는 법이다.</p>
+    <p>"0.01mm의 오차도 허용하지 않는 삶", "멈추지 않는 항해"—각자의 방식으로 파도를 헤쳐온 세 사람의 일의 철학을 기록합니다.</p>`,
+    tags:['자영업','생존','금형','요식업','가족','장사']
+  },
+  {
+    id:'eumseong', avatar:'聲', title:'그들의 음성을 듣다', writer:'최예은',
+    sub:'충북 음성군 소피아이주지원센터의 기록', cat:'migration', catName:'이주·다문화',
+    chars:'25,112', quote:'외면하지 않기로 선택해 온 시간들에 고마운 마음을 전합니다.',
+    content:`<p>"음성"이라는 도시 이름에 담긴 중의적 의미를 탐구하는 구성. 낯선 곳에서 조금씩 또렷해진 음성, 국제전화카드에서 찾은 음성, 외면하지 않을 음성의 모습.</p>
+    <p class="hl-quote">저는 그들의 모습을 보며 약자의 고통이 어떤 것인지를 마음으로 배우게 되었습니다. 진정으로 하고 싶은 일을 찾은 것 같아 머릿속에 종소리가 울리는 듯했습니다.</p>
+    <p>고소피아님의 이주 경험과 소피아이주지원센터의 활동을 통해 다국적 도시 음성의 풍경을 기록합니다.</p>`,
+    tags:['이주','음성군','지원센터','다문화','정착','연대']
+  },
+  {
+    id:'gage', avatar:'店', title:'이 자리에 남은 시간', writer:'최재혁',
+    sub:'대학가 주변 오래된 가게 사장님들의 이야기', cat:'labor', catName:'노동과 직업',
+    chars:'24,269', quote:'변화가 반복되는 동안에도 문을 열고 닫아온 가게들. 그 안에서 오랫동안 같은 자리를 지킨 사람들의 이야기.',
+    content:`<p>나는 가게 앞에 선다. 유리문이 보인다. 안쪽은 훤히 들여다보이지만, 문밖에서는 안의 소리가 잘 들리지 않는다.</p>
+    <p class="hl-quote">이 책은 그들이 겪은 변화를 정리하거나, 이유를 설명하지 않는다. 그 변화가 지나간 자리에 남은 말들을 기록하기 위해 시작되었다.</p>
+    <p>관찰자의 시선으로 가게 사장님들의 말과 침묵을 기록한 작품. 절제된 문체가 돋보이는 수작입니다.</p>`,
+    tags:['대학가','가게','자영업','변화','기록','관찰']
+  },
+  {
+    id:'jinro', avatar:'路', title:'각자의 방향으로, 각자의 삶을 살아가는 중입니다', writer:'박진우',
+    sub:'20대 청년들의 진로 선택 순간들의 구술 기록', cat:'youth', catName:'청년의 진로',
+    chars:'23,571', quote:'생활기록부의 부모님 의견란에 해마다 똑같은 단어가 적혀 있었어. 바로 "공무원".',
+    content:`<p>공무원이 된 김민수, 공기업을 준비하는 박철수, 연구직을 꿈꾸는 김철수, 자영업에 도전하는 임주영. 네 청년의 진로 이야기.</p>
+    <p class="hl-quote">우연히 고등학교 생활기록부를 보게 된 날, 1학년·2학년·3학년 희망 직업란 부모님 의견에 해마다 똑같은 단어—"공무원". 내가 모르는 사이에, 3년 동안 부모님이 바라는 길이 조용히 깔려 있었던 거야.</p>
+    <p>각자 다른 방향을 향해 걸어가는 네 청년의 선택과 고민을 병렬 구조로 기록합니다.</p>`,
+    tags:['진로','공무원','청년','선택','대학','직업']
+  },
+  {
+    id:'bongje', avatar:'針', title:'바늘 끝에서 버틴 날들', writer:'김성민',
+    sub:'봉제 노동자의 삶을 듣다', cat:'labor', catName:'노동과 직업',
+    chars:'20,016', quote:'바늘을 부러뜨리는 한이 있어도, 이 기술을 꼭 내 것으로 만들고 말겠다는 오기가 생기더라고요.',
+    content:`<p>기술은 남고 일감은 줄어드는 시대, 한 봉제 노동자의 반세기 기록.</p>
+    <p class="hl-quote">점심시간마다 몰래 미싱 앞에 앉아 연습했어요. 기계를 망가뜨리면 "왜 남의 미싱을 함부로 썼냐"고 윽박지르는데도, 조마조마해하면서 배울 수밖에 없었죠.</p>
+    <p>시다에서 시작해 미싱 기술자로 성장하기까지, 그리고 자동화 시대에 바늘이 멈추는 현실. 13장에 걸친 봉제 산업의 흥망성쇠를 한 사람의 손끝으로 기록합니다.</p>`,
+    tags:['봉제','미싱','기술','산업변화','자동화','노동']
+  },
+  {
+    id:'eait', avatar:'冊', title:'셋과 둘과 셋이 만나, 에잍', writer:'김채원',
+    sub:'그림책방에서 "나"로 돌아오는 기록', cat:'selfgrow', catName:'취미·자아실현',
+    chars:'16,097', quote:'어쩌면 제가 책을 선택한 게 아니라, 그림책이 저를 찾아온 건지도 모르겠어요.',
+    content:`<p>조치원 그림책방 '에잍'의 책방지기. 누군가의 딸로, 아내로, 엄마로 살아내는 동안 점점 '나'를 잃어가던 한 여성의 자아 회복기.</p>
+    <p class="hl-quote">책방 자리의 주소가 죽림로 32-3. 3 더하기 2 더하기 3, 다 더하면 "8"이 되잖아요. 그래서 가게 이름을 "에잍"으로 지었어요.</p>
+    <p>낯선 동네에서 느리게 뿌리내리며, 깊이 닿기를 선택한 한 사람의 이야기. 1인칭 시점으로 재구성된 따뜻한 기록입니다.</p>`,
+    tags:['그림책방','자아회복','조치원','에잍','책방','일상']
+  }
+];
+
+// === RENDER CARDS ===
+const grid = document.getElementById('cardGrid');
+works.forEach(w => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.cat = w.cat;
+  card.dataset.id = w.id;
+  card.innerHTML = `
+    <div class="card-head">
+      <div class="card-avatar">${w.avatar}</div>
+      <div class="card-meta">
+        <p class="card-title-text">${w.title}</p>
+        <p class="card-writer">${w.writer}</p>
+        <span class="card-cat ${w.cat}">${w.catName}</span>
+      </div>
+    </div>
+    <p class="card-quote">${w.quote}</p>
+    <div class="card-chars">${w.chars}자</div>
+  `;
+  card.addEventListener('click', () => openModal(w));
+  grid.appendChild(card);
+});
+
+// === FILTER ===
+document.querySelectorAll('.ch-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+    });
+  });
+});
+
+function filterCat(cat) {
+  document.querySelectorAll('.ch-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = (c.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// === MODAL ===
+function openModal(w) {
+  document.getElementById('mAvatar').textContent = w.avatar;
+  document.getElementById('mName').textContent = w.title;
+  document.getElementById('mSub').textContent = w.sub + ' · ' + w.writer + ' · ' + w.chars + '자';
+  const catEl = document.getElementById('mCat');
+  catEl.textContent = w.catName;
+  catEl.className = 'modal-cat-badge ' + w.cat;
+  document.getElementById('mBody').innerHTML = w.content;
+  document.getElementById('mTags').innerHTML = w.tags.map(t => `<span class="modal-tag">#${t}</span>`).join('');
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// === NAV SCROLL ===
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 100);
+});
+
+// === SMOOTH SCROLL ===
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+// === SCROLL ANIMATIONS ===
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .stat-card, .theme-node, .dd-card, .dd-principle, .about-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'all 0.6s ease';
+  obs.observe(el);
+});
+
+// === TYPEWRITER EFFECT ===
+(function() {
+  const els = Array.from(document.querySelectorAll('.type-el'))
+    .sort((a,b) => +a.dataset.typeOrder - +b.dataset.typeOrder);
+  
+  let started = false;
+  let currentIndex = 0;
+
+  // Speeds: label fast, title medium, body comfortable
+  function getSpeed(order) {
+    if (order == 0) return 30;  // "Prologue" label
+    if (order == 1) return 45;  // title
+    return 25;                  // body paragraphs
+  }
+
+  function typeElement(el, callback) {
+    const text = el.dataset.typeText;
+    const speed = getSpeed(+el.dataset.typeOrder);
+    let i = 0;
+    el.textContent = '';
+    el.classList.add('typing');
+    el.classList.remove('done');
+
+    function tick() {
+      if (i < text.length) {
+        // Add characters in small bursts for Korean text fluidity
+        const chunk = Math.random() < 0.3 ? 2 : 1;
+        el.textContent += text.substring(i, Math.min(i + chunk, text.length));
+        i += chunk;
+        
+        // Slight pause variation for natural feel
+        let delay = speed;
+        const lastChar = text[Math.min(i-1, text.length-1)];
+        if (lastChar === '.' || lastChar === '—') delay = speed * 8;
+        else if (lastChar === ',') delay = speed * 3;
+        else if (lastChar === ' ') delay = speed * 0.5;
+        
+        setTimeout(tick, delay);
+      } else {
+        el.classList.remove('typing');
+        el.classList.add('done');
+        // Pause between paragraphs
+        const pauseAfter = (+el.dataset.typeOrder < 2) ? 400 : 300;
+        setTimeout(callback, pauseAfter);
+      }
+    }
+    tick();
+  }
+
+  function typeNext() {
+    if (currentIndex >= els.length) return;
+    typeElement(els[currentIndex], () => {
+      currentIndex++;
+      typeNext();
+    });
+  }
+
+  // Start when prologue section scrolls into view
+  const prologueSection = document.getElementById('prologue');
+  const typeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        typeObserver.disconnect();
+        setTimeout(typeNext, 600); // slight initial delay
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  typeObserver.observe(prologueSection);
+})();
+</script>
+</body>
+</html>
